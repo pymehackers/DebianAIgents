@@ -1,0 +1,33 @@
+[Unit]
+Description=DebianAIgents - Card buzzer
+Documentation=https://github.com/pymehackers/DebianAIgents
+After=network.target daig-exec.service
+# It can do nothing without the executor: starting a run as an agent's own user
+# is the executor's job, and this service has no privileges of its own.
+Requires=daig-exec.service
+PartOf=daig-web.service
+
+[Service]
+Type=simple
+User=daig
+Group=daig
+WorkingDirectory=/opt/daig/webapp
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=DAIG_BASE_DIR=/opt/daig
+ExecStart=/opt/daig/venv/bin/python3 -m backend.core.buzzer
+Restart=on-failure
+RestartSec=5
+
+# It reads the board and talks to a socket. Nothing else.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/opt/daig/kanban /opt/daig/logs
+
+[Install]
+WantedBy=multi-user.target

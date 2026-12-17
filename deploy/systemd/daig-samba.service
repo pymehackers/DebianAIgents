@@ -1,0 +1,21 @@
+[Unit]
+Description=DebianAIgents - Agent Samba shares
+Documentation=https://github.com/pymehackers/DebianAIgents
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+RuntimeDirectory=daig-samba
+RuntimeDirectoryMode=0700
+ExecStart=/usr/sbin/smbd --foreground --no-process-group --debug-stdout --configfile=/opt/daig/samba/smb.conf
+Restart=on-failure
+RestartSec=5
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target

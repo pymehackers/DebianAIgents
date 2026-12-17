@@ -1,0 +1,45 @@
+/*
+name: Zenburn Dark
+scheme: dark
+description: Zenburn: the classic low-contrast scheme for long sessions.
+source: https://ox-content.dev/theme-gallery (scheme "zenburn", dark variant)
+*/
+
+/* Zenburn, dark variant.
+ *
+ * Colours: scheme "zenburn" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: dark;
+
+  --colour-page: #3f3f3f;
+  --colour-surface: #4a4a4a;
+  --colour-surface-raised: #565654;
+  --colour-border: #585858;
+  --colour-status-divider: #7c7c74;
+  --colour-text: #dcdccc;
+  --colour-text-dim: #9f9f8f;
+  --colour-accent: #8cd0d3;
+  --colour-accent-text: #3f3f3f;
+  --colour-danger: #cc9393;
+  --colour-ok: #7f9f7f;
+  --colour-warn: #f0dfaf;
+  --colour-state-on: #7f9f7f;
+  --colour-state-off: #cc9393;
+  --colour-todo: #9f9f8f;
+  --colour-doing: #8cd0d3;
+  --colour-done: #7f9f7f;
+  --colour-path: #8cd0d3;
+  --colour-json-key: #8cd0d3;
+  --colour-json-string: #7f9f7f;
+  --colour-json-number: #f0dfaf;
+  --colour-json-literal: #dc8cc3;
+}

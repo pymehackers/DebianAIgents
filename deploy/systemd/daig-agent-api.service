@@ -1,0 +1,37 @@
+[Unit]
+Description=DebianAIgents - Agent API
+Documentation=https://github.com/pymehackers/DebianAIgents
+After=network.target
+PartOf=daig-web.service
+
+[Service]
+Type=simple
+User=daig
+Group=daig
+WorkingDirectory=/opt/daig/webapp
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=DAIG_BASE_DIR=/opt/daig
+# systemd creates this owned by the service user, which is the
+# whole point: a directory root owns is one daig cannot write to.
+RuntimeDirectory=daig-agent
+RuntimeDirectoryMode=0755
+ExecStart=/opt/daig/venv/bin/python3 -m backend.core.agent_api
+Restart=on-failure
+RestartSec=5
+
+# This service holds the kanban database and the channel credentials on behalf
+# of agents that may not touch either. It needs no privilege of its own.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictSUIDSGID=yes
+# OAuth channels rotate their own credentials while sending on an agent's
+# behalf. Agents still cannot read or write this directory.
+ReadWritePaths=/opt/daig/kanban /opt/daig/db /opt/daig/logs /opt/daig/config/channels
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,45 @@
+/*
+name: Material Dark
+scheme: dark
+description: Material Theme Darker: charcoal grey with teal and pastel accents.
+source: https://ox-content.dev/theme-gallery (scheme "material-darker", dark variant)
+*/
+
+/* Material, dark variant.
+ *
+ * Colours: scheme "material-darker" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: dark;
+
+  --colour-page: #212121;
+  --colour-surface: #212121;
+  --colour-surface-raised: #313333;
+  --colour-border: #00000030;
+  --colour-status-divider: #383838;
+  --colour-text: #eeffff;
+  --colour-text-dim: #545454;
+  --colour-accent: #80cbc4;
+  --colour-accent-text: #212121;
+  --colour-danger: #f07178;
+  --colour-ok: #c3e88d;
+  --colour-warn: #ffcb6b;
+  --colour-state-on: #c3e88d;
+  --colour-state-off: #f07178;
+  --colour-todo: #545454;
+  --colour-doing: #80cbc4;
+  --colour-done: #c3e88d;
+  --colour-path: #82aaff;
+  --colour-json-key: #82aaff;
+  --colour-json-string: #c3e88d;
+  --colour-json-number: #ffcb6b;
+  --colour-json-literal: #c792ea;
+}

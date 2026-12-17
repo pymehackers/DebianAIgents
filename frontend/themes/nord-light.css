@@ -1,0 +1,45 @@
+/*
+name: Nord Light
+scheme: light
+description: Nord Snow Storm: pale arctic greys with frost blue.
+source: https://ox-content.dev/theme-gallery (scheme "nord", light variant)
+*/
+
+/* Nord, light variant.
+ *
+ * Colours: scheme "nord" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: light;
+
+  --colour-page: #e5e9f0;
+  --colour-surface: #eceff4;
+  --colour-surface-raised: #dde0e6;
+  --colour-border: #d8dee9;
+  --colour-status-divider: #929aaa;
+  --colour-text: #2e3440;
+  --colour-text-dim: #4c566a;
+  --colour-accent: #5e81ac;
+  --colour-accent-text: #eceff4;
+  --colour-danger: #bf616a;
+  --colour-ok: #a3be8c;
+  --colour-warn: #d08770;
+  --colour-state-on: #a3be8c;
+  --colour-state-off: #bf616a;
+  --colour-todo: #4c566a;
+  --colour-doing: #5e81ac;
+  --colour-done: #a3be8c;
+  --colour-path: #5e81ac;
+  --colour-json-key: #5e81ac;
+  --colour-json-string: #a3be8c;
+  --colour-json-number: #d08770;
+  --colour-json-literal: #b48ead;
+}

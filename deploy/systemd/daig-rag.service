@@ -1,0 +1,24 @@
+[Unit]
+Description=DebianAIgents - Document indexing queue
+After=daig-exec.service daig-embeddings.service
+Requires=daig-exec.service
+
+[Service]
+Type=simple
+User=daig
+Group=daig
+WorkingDirectory=/opt/daig/webapp
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=DAIG_BASE_DIR=/opt/daig
+ExecStart=/opt/daig/venv/bin/python3 -m backend.core.rag_scheduler
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/daig/db /opt/daig/logs
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,45 @@
+/*
+name: Cacao Dark
+scheme: dark
+description: Warm dark chocolate with caramel.
+source: https://ox-content.dev/theme-gallery (scheme "cacao", dark variant)
+*/
+
+/* Cacao, dark variant.
+ *
+ * Colours: scheme "cacao" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: dark;
+
+  --colour-page: #1a1310;
+  --colour-surface: #241b16;
+  --colour-surface-raised: #342b26;
+  --colour-border: #332720;
+  --colour-status-divider: #685a4f;
+  --colour-text: #f0e6da;
+  --colour-text-dim: #9d8d7e;
+  --colour-accent: #dda86a;
+  --colour-accent-text: #1a1310;
+  --colour-danger: #e28a76;
+  --colour-ok: #a7bb7c;
+  --colour-warn: #dda86a;
+  --colour-state-on: #a7bb7c;
+  --colour-state-off: #e28a76;
+  --colour-todo: #9d8d7e;
+  --colour-doing: #dda86a;
+  --colour-done: #a7bb7c;
+  --colour-path: #93aabd;
+  --colour-json-key: #93aabd;
+  --colour-json-string: #a7bb7c;
+  --colour-json-number: #dda86a;
+  --colour-json-literal: #c398ad;
+}

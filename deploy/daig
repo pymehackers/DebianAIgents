@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# DebianAIgents administration command.
+
+set -euo pipefail
+
+fCleanup() {
+  :
+}
+
+trap fCleanup EXIT
+
+fMain() {
+  exec /opt/daig/venv/bin/python3 -I -B /opt/daig/webapp/backend/core/admin_cli.py "$@"
+}
+
+if ! fMain "$@"; then
+  printf '%s\n' "The daig command could not start. Check the installation in /opt/daig." >&2
+  exit 1
+fi

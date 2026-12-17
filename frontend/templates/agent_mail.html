@@ -1,0 +1,45 @@
+<section class="tab-panel" data-agent-panel="mail" hidden>
+  <div class="panel">
+    <h2 class="panel-title" data-i18n="agentMail.title">Agent email</h2>
+    <p class="panel-hint" data-i18n="agentMail.hint">This account belongs only to this agent. SMTP sends messages; IMAP reads them when the agent uses its mail tools.</p>
+    <p id="vAgentMailStatus" class="field-hint" role="status"></p>
+    <fieldset id="vAgentMailFields" class="agent-mail-fields" disabled>
+      <label class="check"><input id="vAgentMailEnabled" type="checkbox"><span data-i18n="agentMail.enabled">Enable email for this agent</span></label>
+      <div class="field">
+        <label for="vAgentMailMode" data-i18n="agentMail.mode">Email service</label>
+        <select id="vAgentMailMode">
+          <option value="system" data-i18n="agentMail.system">System email (sending only)</option>
+          <option value="external" data-i18n="agentMail.external">External email (SMTP / IMAP)</option>
+        </select>
+      </div>
+      <div id="vAgentMailSystem">
+        <p><bdi id="vAgentMailAddress" dir="ltr"></bdi></p>
+        <p class="field-hint" data-i18n="agentMail.systemHint">Submits outgoing messages through this server's mail service at 127.0.0.1:25. This mode has no inbox. Delivery depends on the system mail service and its relay configuration.</p>
+      </div>
+      <div id="vAgentMailExternal" hidden>
+        {% for vProtocol, vPort in [('smtp', 587), ('imap', 993)] %}
+        <fieldset class="agent-mail-protocol">
+          <legend>{{ vProtocol|upper }}</legend>
+          <label class="check"><input type="checkbox" data-mail-field="{{ vProtocol }}_enabled"><span data-i18n="agentMail.{{ vProtocol }}Enabled">Enable {{ vProtocol|upper }}</span></label>
+          <fieldset class="agent-mail-fields" data-mail-protocol="{{ vProtocol }}">
+            <div class="field"><label for="vAgentMail_{{ vProtocol }}_host" data-i18n="agentMail.host">Server</label><input id="vAgentMail_{{ vProtocol }}_host" data-mail-field="{{ vProtocol }}_host" autocomplete="off" dir="ltr" maxlength="253" required></div>
+            <div class="grid-2">
+              <div class="field"><label for="vAgentMail_{{ vProtocol }}_port" data-i18n="agentMail.port">Port</label><input type="number" id="vAgentMail_{{ vProtocol }}_port" data-mail-field="{{ vProtocol }}_port" min="1" max="65535" value="{{ vPort }}" required></div>
+              <div class="field"><label for="vAgentMail_{{ vProtocol }}_security" data-i18n="agentMail.security">Security</label><select id="vAgentMail_{{ vProtocol }}_security" data-mail-field="{{ vProtocol }}_security"><option value="ssl">TLS</option><option value="starttls">STARTTLS</option></select></div>
+            </div>
+            <div class="field"><label for="vAgentMail_{{ vProtocol }}_user" data-i18n="agentMail.user">Username</label><input id="vAgentMail_{{ vProtocol }}_user" data-mail-field="{{ vProtocol }}_user" autocomplete="off" dir="ltr"></div>
+            <div class="field"><label for="vAgentMail_{{ vProtocol }}_password" data-i18n="agentMail.password">Password</label><input type="password" id="vAgentMail_{{ vProtocol }}_password" data-mail-field="{{ vProtocol }}_password" autocomplete="new-password"><p id="vAgentMail_{{ vProtocol }}_passwordHint" class="field-hint"></p></div>
+            <label class="check"><input type="checkbox" data-mail-field="{{ vProtocol }}_password_clear"><span data-i18n="agentMail.clearPassword">Remove stored password</span></label>
+            {% if vProtocol == 'smtp' %}
+            <div class="field"><label for="vAgentMail_smtp_from" data-i18n="agentMail.from">Sender email address</label><input type="email" id="vAgentMail_smtp_from" data-mail-field="smtp_from" dir="ltr"><p class="field-hint" data-i18n="agentMail.fromHint">Leave empty to use the SMTP username as the sender address.</p></div>
+            {% endif %}
+          </fieldset>
+        </fieldset>
+        {% endfor %}
+        <div class="field"><label for="vAgentMailForward" data-i18n="agentMail.forwardAllowed">Allowed forwarding recipients</label><textarea id="vAgentMailForward" data-mail-field="mail_forward_allowed" dir="ltr"></textarea><p class="field-hint" data-i18n="agentMail.forwardHint">Only mail.forward uses this list: addresses or @domains, separated by commas or new lines. Empty disables forwarding. Forwarding requires both SMTP and IMAP.</p></div>
+      </div>
+      <p class="field-hint" data-i18n="agentMail.toolsHint">Grant mail.send to send and mail.read to read under Tools. Deleting, moving and forwarding each require their own tool permission.</p>
+      <div class="form-actions"><button type="button" class="button button-primary" id="vAgentMailSave" data-i18n="common.save">Save</button><button type="button" class="button" id="vAgentMailDiscard" data-i18n="common.discard">Discard changes</button></div>
+    </fieldset>
+  </div>
+</section>

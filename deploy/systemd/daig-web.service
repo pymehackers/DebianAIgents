@@ -1,0 +1,36 @@
+[Unit]
+Description=DebianAIgents - Web application
+Documentation=https://github.com/pymehackers/DebianAIgents
+After=network-online.target daig-exec.service
+Wants=network-online.target
+Requires=daig-exec.service
+
+[Service]
+Type=simple
+User=daig
+Group=daig
+WorkingDirectory=/opt/daig/webapp
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=DAIG_BASE_DIR=/opt/daig
+# The socket gunicorn binds. systemd creates it owned by `daig`,
+# and the application's HAProxy is the only thing that opens it.
+RuntimeDirectory=daig-web
+RuntimeDirectoryMode=0750
+ExecStart=/opt/daig/venv/bin/gunicorn --config /opt/daig/webapp/backend/web/gunicorn.conf.py backend.web.server:vApp
+Restart=on-failure
+RestartSec=5
+
+# Isolation: the web application never needs root privileges
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/opt/daig/audio /opt/daig/imports /opt/daig/db /opt/daig/kanban /opt/daig/config /opt/daig/logs /opt/daig/.gunicorn
+
+[Install]
+WantedBy=multi-user.target

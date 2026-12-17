@@ -1,0 +1,45 @@
+/*
+name: Nord Dark
+scheme: dark
+description: Nord Polar Night: dark arctic blue-greys with frost blue.
+source: https://ox-content.dev/theme-gallery (scheme "nord", dark variant)
+*/
+
+/* Nord, dark variant.
+ *
+ * Colours: scheme "nord" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: dark;
+
+  --colour-page: #2e3440;
+  --colour-surface: #3b4252;
+  --colour-surface-raised: #49505f;
+  --colour-border: #434c5e;
+  --colour-status-divider: #747d8f;
+  --colour-text: #eceff4;
+  --colour-text-dim: #a5aec0;
+  --colour-accent: #88c0d0;
+  --colour-accent-text: #2e3440;
+  --colour-danger: #bf616a;
+  --colour-ok: #a3be8c;
+  --colour-warn: #ebcb8b;
+  --colour-state-on: #a3be8c;
+  --colour-state-off: #bf616a;
+  --colour-todo: #a5aec0;
+  --colour-doing: #88c0d0;
+  --colour-done: #a3be8c;
+  --colour-path: #81a1c1;
+  --colour-json-key: #81a1c1;
+  --colour-json-string: #a3be8c;
+  --colour-json-number: #ebcb8b;
+  --colour-json-literal: #b48ead;
+}

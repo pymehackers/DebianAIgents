@@ -1,0 +1,29 @@
+[Unit]
+Description=DebianAIgents - X direct-message listener
+Documentation=https://github.com/pymehackers/DebianAIgents
+After=network.target daig-exec.service
+Requires=daig-exec.service
+PartOf=daig-web.service
+
+[Service]
+Type=simple
+User=daig
+Group=daig
+WorkingDirectory=/opt/daig/webapp
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=DAIG_BASE_DIR=/opt/daig
+ExecStart=/opt/daig/venv/bin/python3 -m backend.core.x_listener
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/opt/daig/config /opt/daig/db /opt/daig/logs
+
+[Install]
+WantedBy=multi-user.target

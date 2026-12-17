@@ -1,0 +1,45 @@
+/*
+name: Mono Dark
+scheme: dark
+description: Pure monochrome, zero hue: white on near-black.
+source: https://ox-content.dev/theme-gallery (scheme "mono", dark variant)
+*/
+
+/* Mono, dark variant.
+ *
+ * Colours: scheme "mono" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: dark;
+
+  --colour-page: #0a0a0a;
+  --colour-surface: #161616;
+  --colour-surface-raised: #282828;
+  --colour-border: #2e2e2e;
+  --colour-status-divider: #646464;
+  --colour-text: #f5f5f5;
+  --colour-text-dim: #9b9b9b;
+  --colour-accent: #f5f5f5;
+  --colour-accent-text: #0a0a0a;
+  --colour-danger: #c9c9c9;
+  --colour-ok: #b4b4b4;
+  --colour-warn: #a0a0a0;
+  --colour-state-on: #b4b4b4;
+  --colour-state-off: #c9c9c9;
+  --colour-todo: #9b9b9b;
+  --colour-doing: #f5f5f5;
+  --colour-done: #b4b4b4;
+  --colour-path: #d8d8d8;
+  --colour-json-key: #d8d8d8;
+  --colour-json-string: #b4b4b4;
+  --colour-json-number: #a0a0a0;
+  --colour-json-literal: #e6e6e6;
+}

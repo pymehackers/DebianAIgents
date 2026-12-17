@@ -1,0 +1,45 @@
+/*
+name: Material Light
+scheme: light
+description: Material Theme Lighter: off-white with soft blue-grey text.
+source: https://ox-content.dev/theme-gallery (scheme "material-darker", light variant)
+*/
+
+/* Material, light variant.
+ *
+ * Colours: scheme "material-darker" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: light;
+
+  --colour-page: #fafafa;
+  --colour-surface: #fafafa;
+  --colour-surface-raised: #f2f3f4;
+  --colour-border: #00000020;
+  --colour-status-divider: #b6c0c4;
+  --colour-text: #90a4ae;
+  --colour-text-dim: #90a4ae;
+  --colour-accent: #80cbc4;
+  --colour-accent-text: #fafafa;
+  --colour-danger: #e53935;
+  --colour-ok: #91b859;
+  --colour-warn: #e2931d;
+  --colour-state-on: #91b859;
+  --colour-state-off: #e53935;
+  --colour-todo: #90a4ae;
+  --colour-doing: #80cbc4;
+  --colour-done: #91b859;
+  --colour-path: #6182b8;
+  --colour-json-key: #6182b8;
+  --colour-json-string: #91b859;
+  --colour-json-number: #e2931d;
+  --colour-json-literal: #9c3eda;
+}

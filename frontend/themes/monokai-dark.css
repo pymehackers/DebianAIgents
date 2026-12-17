@@ -1,0 +1,45 @@
+/*
+name: Monokai Dark
+scheme: dark
+description: Monokai Pro: warm charcoal with pink, yellow and green accents.
+source: https://ox-content.dev/theme-gallery (scheme "monokai", dark variant)
+*/
+
+/* Monokai, dark variant.
+ *
+ * Colours: scheme "monokai" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: dark;
+
+  --colour-page: #2d2a2e;
+  --colour-surface: #353236;
+  --colour-surface-raised: #454246;
+  --colour-border: #4a464b;
+  --colour-status-divider: #6e6c6f;
+  --colour-text: #fcfcfa;
+  --colour-text-dim: #939293;
+  --colour-accent: #ff6188;
+  --colour-accent-text: #2d2a2e;
+  --colour-danger: #ff6188;
+  --colour-ok: #a9dc76;
+  --colour-warn: #ffd866;
+  --colour-state-on: #a9dc76;
+  --colour-state-off: #ff6188;
+  --colour-todo: #939293;
+  --colour-doing: #ff6188;
+  --colour-done: #a9dc76;
+  --colour-path: #78dce8;
+  --colour-json-key: #78dce8;
+  --colour-json-string: #a9dc76;
+  --colour-json-number: #ffd866;
+  --colour-json-literal: #ab9df2;
+}

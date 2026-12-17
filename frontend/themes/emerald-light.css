@@ -1,0 +1,45 @@
+/*
+name: Emerald Light
+scheme: light
+description: Vivid green on a pale mint ground.
+source: https://ox-content.dev/theme-gallery (scheme "emerald", light variant)
+*/
+
+/* Emerald, light variant.
+ *
+ * Colours: scheme "emerald" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: light;
+
+  --colour-page: #eef5f2;
+  --colour-surface: #fbfdfc;
+  --colour-surface-raised: #e9ecec;
+  --colour-border: #d9eae3;
+  --colour-status-divider: #96acae;
+  --colour-text: #1b2b33;
+  --colour-text-dim: #526d78;
+  --colour-accent: #0f8a66;
+  --colour-accent-text: #fbfdfc;
+  --colour-danger: #c9453f;
+  --colour-ok: #0f8a66;
+  --colour-warn: #8f6c10;
+  --colour-state-on: #0f8a66;
+  --colour-state-off: #c9453f;
+  --colour-todo: #526d78;
+  --colour-doing: #0f8a66;
+  --colour-done: #0f8a66;
+  --colour-path: #2a6a9c;
+  --colour-json-key: #2a6a9c;
+  --colour-json-string: #0f8a66;
+  --colour-json-number: #8f6c10;
+  --colour-json-literal: #7c4a91;
+}

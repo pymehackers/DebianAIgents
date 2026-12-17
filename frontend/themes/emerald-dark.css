@@ -1,0 +1,45 @@
+/*
+name: Emerald Dark
+scheme: dark
+description: Vivid green over deep slate, the conference-badge palette.
+source: https://ox-content.dev/theme-gallery (scheme "emerald", dark variant)
+*/
+
+/* Emerald, dark variant.
+ *
+ * Colours: scheme "emerald" of the ox-content theme gallery, with
+ * none retouched. Which gallery field fills which variable, and the
+ * recipes for the few it has no field for, are in doc/CODE.md under
+ * Themes.
+ *
+ * Loaded after app.css, so these win over the palette there - including
+ * over its `prefers-color-scheme: dark` block. `color-scheme` is set too,
+ * so the browser paints its own furniture (form controls, scrollbars) to
+ * match. */
+
+:root {
+  color-scheme: dark;
+
+  --colour-page: #101c22;
+  --colour-surface: #17262e;
+  --colour-surface-raised: #28363d;
+  --colour-border: #22343c;
+  --colour-status-divider: #526a6a;
+  --colour-text: #e7f2ee;
+  --colour-text-dim: #82a099;
+  --colour-accent: #42d99f;
+  --colour-accent-text: #101c22;
+  --colour-danger: #ff7d72;
+  --colour-ok: #42d99f;
+  --colour-warn: #ffd166;
+  --colour-state-on: #42d99f;
+  --colour-state-off: #ff7d72;
+  --colour-todo: #82a099;
+  --colour-doing: #42d99f;
+  --colour-done: #42d99f;
+  --colour-path: #6fc0e8;
+  --colour-json-key: #6fc0e8;
+  --colour-json-string: #42d99f;
+  --colour-json-number: #ffd166;
+  --colour-json-literal: #cf94d8;
+}
